@@ -7,11 +7,17 @@ const Selection = (props) => {
     background: ""
   });
 
+  const handleClick = () => {
+    applyColor((selectedBackground) => {
+      updateSelectionStyle(selectedBackground);
+    });
+  };
+
   return (
     <div
       className="fix-box"
       style={style}
-      onClick={() => applyColor(updateSelectionStyle)}
+      onClick={handleClick}
     >
     </div>
   );
