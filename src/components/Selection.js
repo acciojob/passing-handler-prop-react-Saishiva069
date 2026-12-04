@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 
 const Selection = (props) => {
@@ -9,11 +8,7 @@ const Selection = (props) => {
   });
 
   const handleClick = () => {
-    applyColor((selectedBackground) => {
-      updateSelectionStyle({
-        background: selectedBackground.background
-      });
-    });
+    applyColor(updateSelectionStyle);
   };
 
   return (
