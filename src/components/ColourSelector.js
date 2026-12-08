@@ -1,18 +1,19 @@
 import React from 'react';
 
-const ColourSelector = (props) => {
-  const { config, selectNextBackground } = props;
-
-  const { background, classname, label } = config;
-
+function ColourSelector({ colors, setSelectedColor }) {
   return (
-    <button
-      className={classname}
-      onClick={() => selectNextBackground({ background: background })}
-    >
-      {label}
-    </button>
+    <div className="color-buttons">
+      {colors.map((color) => (
+        <button
+          key={color.name}
+          onClick={() => setSelectedColor(color.value)}
+          style={{ background: color.value }}
+        >
+          {color.name}
+        </button>
+      ))}
+    </div>
   );
-};
+}
 
 export default ColourSelector;
