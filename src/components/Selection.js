@@ -4,9 +4,7 @@ function Selection({ selectedColor }) {
   const [background, setBackground] = useState('');
 
   const changeColor = () => {
-    if (selectedColor) {
-      setBackground(selectedColor);
-    }
+    setBackground(selectedColor);
   };
 
   return (
@@ -15,7 +13,6 @@ function Selection({ selectedColor }) {
       onClick={changeColor}
       style={{ background: background }}
     >
-      <h3>Selection</h3>
     </div>
   );
 }
