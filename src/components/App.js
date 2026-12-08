@@ -1,64 +1,41 @@
-import React, { useState } from "react";
-import '../styles/App.css';
-import Selection from './Selection';
+import React, { useState } from 'react';
 import ColourSelector from './ColourSelector';
+import Selection from './Selection';
 
-const colourConfig = [
-  {
-    key: 'blue',
-    label: 'Blue',
-    classname: 'btn-blue',
-    background: 'rgb(34, 193, 195)'
-  },
-  {
-    key: 'orange',
-    label: 'Orange',
-    classname: 'btn-orange',
-    background: 'rgb(221, 112, 18)'
-  },
-  {
-    key: 'green',
-    label: 'Green',
-    classname: 'btn-green',
-    background: 'rgb(44, 209, 88)'
-  }
-];
+function App() {
+  const [selectedColor, setSelectedColor] = useState('');
 
-const title = 'Select the gradient and then the Box to change the color';
-
-const App = () => {
-  const [nextBackground, selectNextBackground] = useState({
-    background: ""
-  });
-
-  const applyColor = (updateSelectionStyle) => {
-    updateSelectionStyle(nextBackground);
-  };
+  const colors = [
+    {
+      name: 'Blue',
+      value: 'linear-gradient(135deg, #00c6ff, #0072ff)'
+    },
+    {
+      name: 'Orange',
+      value: 'linear-gradient(135deg, #ffb347, #ff8008)'
+    },
+    {
+      name: 'Green',
+      value: 'linear-gradient(135deg, #56ab2f, #a8e063)'
+    }
+  ];
 
   return (
-    <div id="master">
-      <h5 className="heading">{title}</h5>
+    <div>
+      <h4>Select the gradient and then the Box to change the color</h4>
 
-      <div className="row">
-        {colourConfig.map((config) => (
-          <ColourSelector
-            key={config.key}
-            config={config}
-            selectNextBackground={selectNextBackground}
-          />
-        ))}
-      </div>
+      <ColourSelector
+        colors={colors}
+        setSelectedColor={setSelectedColor}
+      />
 
-      <div className="row" id="children-wrapper">
-        {["selection1", "selection2", "selection3"].map((key) => (
-          <Selection
-            key={key}
-            applyColor={applyColor}
-          />
-        ))}
+      <div className="selection-container">
+        <Selection selectedColor={selectedColor} />
+        <Selection selectedColor={selectedColor} />
+        <Selection selectedColor={selectedColor} />
       </div>
     </div>
   );
-};
+}
 
 export default App;
