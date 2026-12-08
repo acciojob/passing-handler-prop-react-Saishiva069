@@ -1,24 +1,23 @@
 import React, { useState } from 'react';
 
-const Selection = (props) => {
-  const { applyColor } = props;
+function Selection({ selectedColor }) {
+  const [background, setBackground] = useState('');
 
-  const [style, updateSelectionStyle] = useState({
-    background: ""
-  });
-
-  const handleClick = () => {
-    applyColor(updateSelectionStyle);
+  const changeColor = () => {
+    if (selectedColor) {
+      setBackground(selectedColor);
+    }
   };
 
   return (
     <div
       className="fix-box"
-      style={style}
-      onClick={handleClick}
+      onClick={changeColor}
+      style={{ background: background }}
     >
+      <h3>Selection</h3>
     </div>
   );
-};
+}
 
 export default Selection;
